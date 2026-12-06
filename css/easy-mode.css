@@ -165,3 +165,9 @@ body.a220-easy-open #a220Dock{display:none!important}
 .a220-easy-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:48px;flex-basis:42px;padding:3px}
 .a220-easy-day small{font-size:9px;line-height:1;color:inherit;opacity:.82;text-transform:capitalize}
 .a220-easy-day span{font-size:15px;line-height:1.1}
+
+.a220-easy-offer-summary{margin:10px 0;padding:11px;border:1px solid #267b61;border-radius:10px;background:#08251f;color:#effff8}
+.a220-easy-offer-summary>strong{display:block;margin-bottom:6px;color:#65e6b2;font-size:11px;letter-spacing:.08em}
+.a220-easy-offer-summary>div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #1b4b3d;font-size:12px}
+.a220-easy-offer-summary b{white-space:nowrap;color:#7af0be}
+.a220-easy-offer-summary small{display:block;margin-top:5px;color:#a9cbbd;font-size:10px}
