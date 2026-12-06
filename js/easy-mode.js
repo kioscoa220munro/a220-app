@@ -49,17 +49,15 @@
   function renderDailyPanel(){
     if(!appData)return;
     appData.dayClosings=appData.dayClosings&&typeof appData.dayClosings==='object'?appData.dayClosings:{};
-    const key=localDayKey(easySelectedDate),today=localDayKey(new Date()),sales=daySales(key),opening=Number(appData.dayClosings[key]?.openingCash||0),totalSales=sales.reduce((n,s)=>n+Number(s.total||0),0),profit=dayProfit(sales),cashSales=sales.filter(s=>(s.paymentMethod||'cash')==='cash').reduce((n,s)=>n+Math.max(0,Number(s.total||0)-Number(s.change||0)),0);
+    const key=localDayKey(easySelectedDate),today=localDayKey(new Date()),sales=daySales(key),opening=Number(appData.dayClosings[key]?.openingCash||0),totalSales=sales.reduce((n,s)=>n+Number(s.total||0),0),profit=dayProfit(sales),cashSales=sales.filter(s=>(s.paymentMethod||'cash')==='cash').reduce((n,s)=>n+Math.max(0,Number(s.total||0)),0);
     const monthLabel=document.getElementById('a220EasyMonthLabel');
     if(monthLabel)monthLabel.textContent=easyCalendarMonth.toLocaleDateString('es-AR',{month:'long',year:'numeric'});
     const cal=document.getElementById('a220EasyCalendar');
     if(cal){
       const year=easyCalendarMonth.getFullYear(),month=easyCalendarMonth.getMonth(),first=new Date(year,month,1),offset=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate();
       const weekday=['L','M','X','J','V','S','D'];
-      const cells=weekday.map(d=>'<span class="a220-easy-weekday">'+d+'</span>').join('');
-      const blanks=Array.from({length:offset},()=>'<span class="a220-easy-calendar-blank"></span>').join('');
-      const dates=Array.from({length:days},(_,i)=>{const d=new Date(year,month,i+1),k=localDayKey(d),records=daySales(k),done=!!appData.dayClosings[k]?.closedAt||records.length>0,cls=[k===today?'is-today':'',done&&k!==today?'is-done':'',k===key?'is-selected':''].filter(Boolean).join(' ');return '<button type="button" class="a220-easy-day '+cls+'" data-day="'+k+'" aria-pressed="'+(k===key)+'"><span>'+String(i+1)+'</span>'+(records.length?'<i></i>':'')+'</button>'}).join('');
-      cal.innerHTML=cells+blanks+dates;
+      const dates=Array.from({length:days},(_,i)=>{const d=new Date(year,month,i+1),k=localDayKey(d),records=daySales(k),done=k<today||!!appData.dayClosings[k]?.closedAt||records.length>0,cls=[k===today?'is-today':'',done&&k!==today?'is-done':'',k===key?'is-selected':''].filter(Boolean).join(' '),weekday=d.toLocaleDateString('es-AR',{weekday:'short'}).replace('.','');return '<button type="button" class="a220-easy-day '+cls+'" data-day="'+k+'" aria-pressed="'+(k===key)+'"><small>'+weekday+'</small><span>'+String(i+1)+'</span>'+(records.length?'<i></i>':'')+'</button>'}).join('');
+      cal.innerHTML=dates;
       cal.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{easySelectedDate=dayDate(b.dataset.day);renderDailyPanel()}));
     }
     const input=document.getElementById('a220EasyOpeningCash');if(input&&document.activeElement!==input)input.value=opening||'';
