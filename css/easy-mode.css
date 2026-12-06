@@ -126,3 +126,38 @@ body.a220-easy-open #scannerContainer.active{z-index:10030!important}
 
 /* En Modo Fácil se oculta también la navegación general PRO. */
 body.a220-easy-open #a220Dock{display:none!important}
+
+/* A220 Fácil · almanaque y cierre diario */
+.a220-easy-daily{width:min(1600px,100%);margin:0 auto;padding:14px 14px 0;color:#f2f8ff}
+.a220-easy-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.a220-easy-calendar-head strong{font-size:12px;letter-spacing:.12em;color:#c5d9e8;text-transform:uppercase}
+.a220-easy-calendar-nav{display:flex;gap:6px}
+.a220-easy-calendar-nav button{width:34px;height:30px;border:1px solid #34516a;border-radius:9px;background:#102337;color:#fff;font-size:22px;line-height:1}
+.a220-easy-calendar{display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;padding:3px 1px 10px;scrollbar-width:thin}
+.a220-easy-weekday,.a220-easy-calendar-blank{flex:0 0 35px;height:19px;text-align:center;color:#8faabd;font-size:10px;font-weight:800}
+.a220-easy-calendar-blank{height:42px}
+.a220-easy-day{position:relative;flex:0 0 35px;height:42px;border:1px solid #294158;border-radius:10px;background:#0d1a29;color:#d9e9f5;font-weight:800}
+.a220-easy-day.is-done{background:#174b83;border-color:#3278ba;color:#fff}
+.a220-easy-day.is-today{background:#126b48;border-color:#36d69a;color:#fff;box-shadow:0 0 12px #20d99a35}
+.a220-easy-day.is-selected{outline:2px solid #65dfff;outline-offset:2px}
+.a220-easy-day i{position:absolute;bottom:4px;left:50%;width:4px;height:4px;transform:translateX(-50%);border-radius:50%;background:#fff}
+.a220-easy-daily-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:9px}
+.a220-easy-daily-card{min-width:0;display:flex;flex-direction:column;gap:6px;padding:13px;border:1px solid #29445c;border-radius:13px;background:linear-gradient(145deg,#102235,#091522)}
+.a220-easy-daily-card>span,.a220-easy-daily-card>label{color:#9fb8ca;font-size:10px;font-weight:900;letter-spacing:.1em}
+.a220-easy-daily-card>strong{font-size:clamp(20px,4vw,29px);line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.a220-easy-daily-card small{color:#9eb4c5;font-size:10px}
+.a220-easy-profit-card>strong{color:#53e3a5}
+.a220-easy-opening-input{display:flex;align-items:center;gap:6px}
+.a220-easy-opening-input>span{font-size:19px;font-weight:900;color:#fff}
+.a220-easy-opening-input input{min-width:0;width:100%;height:38px;padding:5px 8px;border:1px solid #3c5b73;border-radius:8px;background:#050d16;color:#fff;font-size:19px;font-weight:850}
+.a220-easy-opening-input button{height:38px;padding:0 10px;border:1px solid #1d9a73;border-radius:8px;background:#126b4b;color:#fff;font-weight:850}
+.a220-easy-day-summary{margin:9px 0 0;padding:13px;border:1px solid #29445c;border-radius:13px;background:#0b1724}
+.a220-easy-day-summary-title{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:#fff}
+.a220-easy-day-summary-title strong{font-size:11px;letter-spacing:.1em}
+.a220-easy-day-summary-title span{font-size:11px;color:#9fb8ca;text-align:right}
+.a220-easy-summary-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #20364a;color:#c8d8e5;font-size:13px}
+.a220-easy-summary-row strong{color:#fff;font-variant-numeric:tabular-nums}
+.a220-easy-summary-total{border:0;font-weight:900}
+.a220-easy-summary-total strong{color:#59e8b0;font-size:17px}
+.a220-easy-day-summary>small{display:block;margin-top:7px;color:#8faabd;font-size:10px;line-height:1.4}
+@media(max-width:620px){.a220-easy-daily{padding:10px 8px 0}.a220-easy-daily-grid{grid-template-columns:1fr 1fr}.a220-easy-opening-card{grid-column:1/-1}.a220-easy-daily-card{padding:11px}.a220-easy-day-summary{padding:11px}}
