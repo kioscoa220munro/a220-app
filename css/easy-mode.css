@@ -161,3 +161,7 @@ body.a220-easy-open #a220Dock{display:none!important}
 .a220-easy-summary-total strong{color:#59e8b0;font-size:17px}
 .a220-easy-day-summary>small{display:block;margin-top:7px;color:#8faabd;font-size:10px;line-height:1.4}
 @media(max-width:620px){.a220-easy-daily{padding:10px 8px 0}.a220-easy-daily-grid{grid-template-columns:1fr 1fr}.a220-easy-opening-card{grid-column:1/-1}.a220-easy-daily-card{padding:11px}.a220-easy-day-summary{padding:11px}}
+
+.a220-easy-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:48px;flex-basis:42px;padding:3px}
+.a220-easy-day small{font-size:9px;line-height:1;color:inherit;opacity:.82;text-transform:capitalize}
+.a220-easy-day span{font-size:15px;line-height:1.1}
